@@ -57,14 +57,19 @@ class Proxy6Provider(ProxyProvider):
     def _call(self, method: str = "", params: dict[str, Any] | None = None, *, probe: bool = False) -> dict[str, Any]:
         key = self.require_api_key()
         path = f"/{key}/{method}/" if method else f"/{key}/"
-        if probe:
-            resp = self.probe(path, params=params or None)
-            try:
-                data = resp.json()
-            except ValueError as exc:
-                raise ProviderError(self.name, f"non-JSON response for {method or 'balance'}") from exc
-        else:
-            data = self.get_json(path, **(params or {}))
+        try:
+            if probe:
+                resp = self.probe(path, params=params or None)
+                try:
+                    data = resp.json()
+                except ValueError as exc:
+                    raise ProviderError(self.name, f"non-JSON response for {method or 'balance'}") from exc
+            else:
+                data = self.get_json(path, **(params or {}))
+        except ProviderError as exc:
+            # Proxy6 embeds the API key in the URL path — never leak it in error messages.
+            sanitized = exc.message.replace(key, "***")
+            raise ProviderError(self.name, sanitized, status=exc.status, action=exc.action) from exc
         if not isinstance(data, dict):
             raise ProviderError(self.name, f"unexpected response shape for {method or 'balance'}")
         if data.get("status") != "yes":
@@ -99,8 +104,13 @@ class Proxy6Provider(ProxyProvider):
         )
         proto = str(row.get("type") or "http").lower()
         port = int(row["port"]) if row.get("port") else None
-        port_http = port if proto == "http" else None
-        port_socks5 = port if proto in ("socks", "socks5") else None
+        if proto == "auto":
+            # Proxy6 "auto" proxies accept both HTTP and SOCKS5 on the same port.
+            port_http = port
+            port_socks5 = port
+        else:
+            port_http = port if proto == "http" else None
+            port_socks5 = port if proto in ("socks", "socks5") else None
         active = str(row.get("active", "1")) == "1"
         ext_id = str(row.get("id") or raw_id)
         return ProxyItem(

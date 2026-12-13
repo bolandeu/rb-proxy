@@ -270,6 +270,10 @@ def test_proxy6_provider_full_lifecycle() -> None:
     v6 = next(i for i in items if i.external_id == "12")
     assert v6.ip_version == "ipv6" and v6.exclusivity == "dedicated" and v6.port_http == 8001
 
+    # Proxy6 "auto" type supports both HTTP and SOCKS5 on the same port
+    auto_item = p6._parse_proxy("13", {"id": "13", "host": "1.2.3.4", "port": "8000", "type": "auto", "version": "4", "country": "ru", "active": "1"})
+    assert auto_item.port_http == 8000 and auto_item.port_socks5 == 8000 and auto_item.protocols == ["http", "socks5"]
+
     locs = p6.list_locations(country="ru")
     assert len(locs) == 1 and locs[0].country == "RU"
 
@@ -289,6 +293,17 @@ def test_proxy6_provider_full_lifecycle() -> None:
     bad = Proxy6Provider(api_key="badkey", transport=transport)
     with pytest.raises(AuthRequired):
         bad.balance()
+
+    # Transport error must redact api_key from URL path
+    def _boom(_r: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("down")
+
+    broken = Proxy6Provider(api_key="super_secret_p6_key", transport=httpx.MockTransport(_boom))
+    broken.retries = 0
+    with pytest.raises(ProviderError) as exc_info:
+        broken.balance()
+    assert "super_secret_p6_key" not in exc_info.value.message
+    assert "***" in exc_info.value.message
 
 
 # --- MobileProxy.space provider ----------------------------------------------
