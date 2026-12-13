@@ -1,0 +1,28 @@
+
+ Usage: proxy add [OPTIONS] {url}
+
+ Add a self-hosted VPS or manual proxy directly into the registry.
+
+ Example: proxy add socks5://user:pass@1.2.3.4:1080 --country NL --tag vps --json
+
+╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────╮
+│ *    url      <str>  Proxy URL (socks5://user:pass@host:port or host:port[:user:pass]).          │
+│                      [required]                                                                  │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --category       -c      <str>  Network category: datacenter|isp|residential|mobile.             │
+│                                 [default: datacenter]                                            │
+│ --exclusivity    -e      <str>  Access model: dedicated|shared|pool. [default: dedicated]        │
+│ --ip-version             <str>  IP version: ipv4|ipv6. [default: ipv4]                           │
+│ --rotation               <str>  Rotation mode: static|by_link|by_api|rotating.                   │
+│ --country                <str>  ISO-2 country code (e.g. RU, NL, US).                            │
+│ --city                   <str>  City name.                                                       │
+│ --operator               <str>  Mobile carrier / ISP name.                                       │
+│ --label                  <str>  Human-readable label (e.g. hetzner-nl-1).                        │
+│ --tag            -t      <str>  Repeatable tag (e.g. --tag vps --tag spider).                    │
+│ --change-ip-url          <str>  Repeatable IP rotation URL.                                      │
+│ --json                          Emit machine-readable JSON output.                               │
+│ --quiet                         Suppress non-essential output.                                   │
+│ --help                          Show this message and exit.                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

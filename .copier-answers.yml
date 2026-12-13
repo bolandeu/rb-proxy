@@ -1,0 +1,23 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v1.28.1
+_src_path: /Users/bolandau/Work/products/python-package-gate
+antagor_name: rb-proxy
+antagor_prefix: PRO
+author_name: Unknown
+cli_name: proxy
+description: Unified proxy registry, health checker, rotator, and multi-provider API
+    wrapper (Proxy6, MobileProxy.space, manual/VPS)
+dist_name: rb-proxy
+dist_name_legacy: ''
+include_auth: true
+include_contracts: false
+include_db: false
+include_describe: true
+include_http_provider: true
+include_project: false
+include_skill: true
+install_homeserver_users: rbtools
+install_mac: true
+package_name: rb_proxy
+project_name: Proxy Manager
+repository_url: ''

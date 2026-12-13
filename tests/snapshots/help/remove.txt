@@ -1,0 +1,16 @@
+
+ Usage: proxy remove [OPTIONS] {proxy_id}
+
+ Remove a proxy record from the registry.
+
+ Example: proxy remove manual:abc123 --json
+
+╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────╮
+│ *    proxy_id      <str>  Proxy ID to remove from the local registry. [required]                 │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --json           Emit machine-readable JSON output.                                              │
+│ --quiet          Suppress non-essential output.                                                  │
+│ --help           Show this message and exit.                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

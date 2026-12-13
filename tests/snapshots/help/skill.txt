@@ -1,0 +1,13 @@
+
+ Usage: proxy skill [OPTIONS] COMMAND [ARGS]...
+
+ Install this CLI's agent skill for AI tools.
+
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --help          Show this message and exit.                                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Commands ───────────────────────────────────────────────────────────────────────────────────────╮
+│ install  Copy this CLI's bundled skills into an AI tool's skill directory.                       │
+│ list     List the agent skills this CLI bundles: name and description.                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

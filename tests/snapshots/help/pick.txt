@@ -1,0 +1,23 @@
+
+ Usage: proxy pick [OPTIONS]
+
+ Pick the next healthy proxy URL matching filters using rotation strategy.
+
+ Example: proxy pick --category mobile --country RU --json
+
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --provider     -p      <str>  Filter by provider.                                                │
+│ --category     -c      <str>  Filter by category.                                                │
+│ --exclusivity  -e      <str>  Filter by exclusivity.                                             │
+│ --ip-version           <str>  Filter by IP version.                                              │
+│ --rotation             <str>  Filter by rotation mode.                                           │
+│ --country              <str>  Filter by country.                                                 │
+│ --tag          -t      <str>  Filter by tag.                                                     │
+│ --protocol             <str>  Preferred protocol (socks5 or http).                               │
+│ --strategy             <str>  Selection strategy: least-used|round-robin|random.                 │
+│                               [default: least-used]                                              │
+│ --json                        Emit machine-readable JSON output.                                 │
+│ --quiet                       Suppress non-essential output.                                     │
+│ --help                        Show this message and exit.                                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

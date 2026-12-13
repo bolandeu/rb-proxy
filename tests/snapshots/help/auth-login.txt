@@ -1,0 +1,15 @@
+
+ Usage: proxy auth login [OPTIONS]
+
+ Store a credential for a provider.
+
+ Example: proxy auth login --provider default
+
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --provider               <str>  Provider/profile name. [default: default]                        │
+│ --non-interactive               Never prompt; fail instead.                                      │
+│ --json                          Emit machine-readable JSON output.                               │
+│ --quiet                         Suppress non-essential output.                                   │
+│ --help                          Show this message and exit.                                      │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

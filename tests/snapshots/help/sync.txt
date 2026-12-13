@@ -1,0 +1,14 @@
+
+ Usage: proxy sync [OPTIONS]
+
+ Sync active proxies from vendor APIs into the unified registry without touching manual proxies.
+
+ Example: proxy sync --provider proxy6,mobileproxy --json
+
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --provider  -p      <str>  Provider name(s) or 'all'.                                            │
+│ --json                     Emit machine-readable JSON output.                                    │
+│ --quiet                    Suppress non-essential output.                                        │
+│ --help                     Show this message and exit.                                           │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

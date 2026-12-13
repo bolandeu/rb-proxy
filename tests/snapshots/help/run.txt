@@ -1,0 +1,23 @@
+
+ Usage: proxy run [OPTIONS]
+
+ Execute the project's main operation.
+
+ Extension point: replace this body with a call into core.services (or a
+ provider) for this CLI's actual business logic.
+
+ If the real implementation changes external state, keep this shape:
+ check `output.is_dry_run(ctx)` first and return a preview instead of
+ acting, and — if the action is destructive/irreversible — call
+ `output.require_confirmation(ctx, "...", confirm)` right before the
+ change itself (never before the dry-run preview).
+
+ Example: proxy run --dry-run
+
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --json             Emit machine-readable JSON output.                                            │
+│ --quiet            Suppress non-essential output.                                                │
+│ --dry-run          Show what would happen without making changes.                                │
+│ --help             Show this message and exit.                                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

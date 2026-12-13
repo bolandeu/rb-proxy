@@ -1,0 +1,139 @@
+[project]
+name = "rb-proxy"
+# Version comes from the git tag vX.Y.Z (uv-dynamic-versioning) — never add `version =`.
+dynamic = ["version"]
+description = "Unified proxy registry, health checker, rotator, and multi-provider API wrapper (Proxy6, MobileProxy.space, manual/VPS)"
+readme = "README.md"
+authors = [{ name = "Roman Bolandau" }]
+requires-python = ">=3.11"
+dependencies = [
+    "typer>=0.27,<0.29",
+    "rich>=13.7",
+    "platformdirs>=4.2",
+    "httpx[socks]>=0.27",
+    "packaging>=24.0",
+    "keyring>=25.0",
+]
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.2"]
+
+[project.scripts]
+proxy = "rb_proxy.cli:main"
+
+[build-system]
+requires = ["hatchling", "uv-dynamic-versioning"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "uv-dynamic-versioning"
+
+[tool.uv-dynamic-versioning]
+vcs = "git"
+style = "pep440"
+fallback-version = "0.0.0"
+
+[tool.uv]
+# Rebuild the editable install when a commit or tag moves, so `--version` follows the tag.
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rb_proxy"]
+
+[tool.hatch.build.targets.wheel.force-include]
+# The installed CLI reads [[tool.rb.external]] from here (core/deps.py).
+"pyproject.toml" = "rb_proxy/_pyproject.toml"
+
+[dependency-groups]
+# Mutation testing, run now and then and before big releases — not in the gate:
+# `uv run --group mutation mutmut run`, then `mutmut results` / `mutmut browse`.
+# Needs fork(): macOS/Linux (WSL on Windows). Settings: [tool.mutmut] below.
+mutation = ["mutmut>=3.3"]
+dev = [
+    "jsonschema>=4.23",
+    "pytest>=8.0",
+    "pyyaml>=6.0",  # .copier-answers.yml, the CI workflow, tests/contracts/*.yaml
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+    "syrupy>=4.8",
+    "ty>=0.0.80",
+]
+
+# External (non-Python) dependencies — every CLI this tool runs (require_cli,
+# shutil.which, subprocess with a literal program, npx). The gate checks this
+# list against the code both ways; doctor and require_cli read it at runtime;
+# the tools catalog reads it (the Standard, Technology).
+# [[tool.rb.external]]
+# name = "ffmpeg"
+# required = true               # false: the tool works without it (doctor stays healthy)
+# min_version = "6.0"           # optional
+# check = "ffmpeg -version"     # prints the version; default "<name> --version"
+# why = "transcodes the downloaded videos"
+# detect = false                # run via an injected runner / absolute path the gate can't see
+# dist = "rb-serp"              # for one of our CLIs: its distribution (default rb-<name>)
+# url = "https://github.com/bolandeu/serp"  # its repo: DEPENDENCY_TOO_OLD then prints a pinned install
+
+# Where sysadmin's tool-updater installs this tool after its first tag. The
+# installation is sysadmin's; this section only says where. homeserver: users
+# to install for (empty = build and publish only); mac: install on the Mac.
+# extras (optional): the extras to install with, e.g. extras = ["browser"].
+[tool.rb.install]
+homeserver = ["rbtools"]
+mac = true
+
+[tool.cli-generator]
+# Where scripts/check_command_docstrings.py (called by the project's checks)
+# looks for commands: a glob or a list of globs, relative to the repo root.
+commands = ["src/rb_proxy/commands/*.py"]
+# gate check (the gate): extras to install before ruff/ty/pytest.
+# gate_extras = ["browser"]
+
+[tool.pytest.ini_options]
+# Only tests/: mutmut leaves a copy of the tree in mutants/.
+testpaths = ["tests"]
+addopts = "--cov --cov-report=term-missing:skip-covered"
+# tests/test_help.py keeps help snapshots at tests/snapshots/help/<command>.txt
+# (the Standard, Commands), not in syrupy's own `__snapshots__/<test file>/` layout, so
+# syrupy warns it "can not relate" each file to its test. It can — by name.
+filterwarnings = ["ignore:(?s).*Can not relate snapshot:UserWarning"]
+
+[tool.mutmut]
+source_paths = ["src/rb_proxy"]
+also_copy = ["scripts/", "pyproject.toml"]  # tests read them (test_scripts.py, the distribution checks)
+pytest_add_cli_args = ["--no-cov"]  # fail_under would kill every mutant
+# only_mutate = ["*/core/normalize.py"]  # one module at a time on a big tool
+
+[tool.coverage.run]
+source = ["src"]
+# sysmon (default on 3.14) keeps a record per recompiled code object; Typer recompiles annotations on every invoke, so memory grows.
+core = "ctrace"
+
+[tool.coverage.report]
+# The template ships at ~94%; keep the bar where it is instead of letting
+# new commands land untested. Raise it, never lower it.
+fail_under = 90
+show_missing = true
+
+[tool.ty.terminal]
+# Only errors fail the gate; recent ty (>= 0.0.84) otherwise exits 1 on warnings too.
+# Legacy code that can't be fixed yet: downgrade specific rules instead of
+# ignoring them, e.g. [tool.ty.rules] possibly-unbound-attribute = "warn".
+error-on-warning = false
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF", "S", "T20", "TID251"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106", "T201", "TID251"]  # assert is the point of a test; fake creds; print in code strings; httpx for mocks
+"scripts/*" = ["S603", "S607", "T201"]  # subprocess with fixed argv lists (git, uv), no shell; scripts print to the console
+"src/*/providers/*" = ["TID251"]    # external APIs live here
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"httpx".msg = "Call external APIs through providers/ (subclass providers.HttpProvider)."
+
+[tool.ruff.lint.flake8-bugbear]
+# Typer's `param: T = typer.Option(...)` style is a call in a default on purpose.
+extend-immutable-calls = ["typer.Option", "typer.Argument"]

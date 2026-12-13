@@ -1,0 +1,18 @@
+
+ Usage: proxy fail [OPTIONS] {proxy_id}
+
+ Mark a proxy as failed and place it into temporary quarantine.
+
+ Example: proxy fail proxy6:101 --cooldown 600 --reason "HTTP 429" --json
+
+╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────╮
+│ *    proxy_id      <str>  Proxy ID to quarantine. [required]                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --cooldown        <float range> [x>=0.0]  Quarantine duration in seconds. [default: 300.0]       │
+│ --reason          <str>                   Failure reason. [default: reported failure]            │
+│ --json                                    Emit machine-readable JSON output.                     │
+│ --quiet                                   Suppress non-essential output.                         │
+│ --help                                    Show this message and exit.                            │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

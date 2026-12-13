@@ -1,0 +1,24 @@
+
+ Usage: proxy buy [OPTIONS]
+
+ Purchase proxies from a vendor (use `--dry-run` to fetch a price quote without spending).
+
+ Example: proxy buy -p proxy6 --country ru --period 30 --count 2 --dry-run --json
+
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ *  --provider     -p      <str>               Vendor provider (proxy6, mobileproxy). [required]  │
+│    --category     -c      <str>               Category: datacenter|isp|residential|mobile.       │
+│                                               [default: datacenter]                              │
+│    --exclusivity  -e      <str>               Exclusivity: dedicated|shared|pool.                │
+│                                               [default: dedicated]                               │
+│    --ip-version           <str>               IP version: ipv4|ipv6. [default: ipv4]             │
+│    --country              <str>               Country code or provider country ID. [default: ru] │
+│    --period               <int range> [x>=1]  Rental period in days. [default: 30]               │
+│    --count                <int range> [x>=1]  Number of proxies to buy. [default: 1]             │
+│    --protocol             <str>               Protocol: socks5|http. [default: socks5]           │
+│    --dry-run                                  Show what would happen without making changes.     │
+│    --json                                     Emit machine-readable JSON output.                 │
+│    --quiet                                    Suppress non-essential output.                     │
+│    --help                                     Show this message and exit.                        │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

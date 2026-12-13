@@ -1,0 +1,2653 @@
+{
+  "opencli": "0.1",
+  "info": {
+    "title": "proxy",
+    "version": "<version>",
+    "summary": "Unified proxy registry, health checker, rotator, and multi-provider API wrapper (Proxy6, MobileProxy.space, manual/VPS)"
+  },
+  "command": {
+    "name": "proxy",
+    "options": [
+      {
+        "name": "--json",
+        "description": "Emit machine-readable JSON output.",
+        "metadata": [
+          {
+            "name": "x-rb-type",
+            "value": "boolean"
+          },
+          {
+            "name": "x-rb-default",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "--quiet",
+        "description": "Suppress non-essential output.",
+        "metadata": [
+          {
+            "name": "x-rb-type",
+            "value": "boolean"
+          },
+          {
+            "name": "x-rb-default",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "--verbose",
+        "description": "Emit extra diagnostic output.",
+        "metadata": [
+          {
+            "name": "x-rb-type",
+            "value": "boolean"
+          },
+          {
+            "name": "x-rb-default",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "--non-interactive",
+        "description": "Never prompt; fail instead.",
+        "metadata": [
+          {
+            "name": "x-rb-type",
+            "value": "boolean"
+          },
+          {
+            "name": "x-rb-default",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "--dry-run",
+        "description": "Show what would happen without making changes.",
+        "metadata": [
+          {
+            "name": "x-rb-type",
+            "value": "boolean"
+          },
+          {
+            "name": "x-rb-default",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "--version",
+        "description": "Show the version and exit.",
+        "metadata": [
+          {
+            "name": "x-rb-type",
+            "value": "boolean"
+          },
+          {
+            "name": "x-rb-default",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "--ai",
+        "description": "Print AI-oriented usage documentation (the bundled skill doc) and exit.",
+        "metadata": [
+          {
+            "name": "x-rb-type",
+            "value": "boolean"
+          },
+          {
+            "name": "x-rb-default",
+            "value": false
+          }
+        ]
+      },
+      {
+        "name": "--install-completion",
+        "description": "Install completion for the current shell.",
+        "metadata": [
+          {
+            "name": "x-rb-type",
+            "value": "boolean"
+          },
+          {
+            "name": "x-rb-default",
+            "value": null
+          }
+        ]
+      },
+      {
+        "name": "--show-completion",
+        "description": "Show completion for the current shell, to copy it or customize the installation.",
+        "metadata": [
+          {
+            "name": "x-rb-type",
+            "value": "boolean"
+          },
+          {
+            "name": "x-rb-default",
+            "value": null
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "name": "doctor",
+        "description": "Run diagnostic checks and report readiness.\n\nAlways exits 0 — the report itself is the result; `healthy` says\nwhether every check passed.\n\nExample: proxy doctor --json",
+        "options": [
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--verbose",
+            "description": "Emit extra diagnostic output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "run",
+        "description": "Execute the project's main operation.\n\nExtension point: replace this body with a call into core.services (or a\nprovider) for this CLI's actual business logic.\n\nIf the real implementation changes external state, keep this shape:\ncheck `output.is_dry_run(ctx)` first and return a preview instead of\nacting, and — if the action is destructive/irreversible — call\n`output.require_confirmation(ctx, \"...\", confirm)` right before the\nchange itself (never before the dry-run preview).\n\nExample: proxy run --dry-run",
+        "options": [
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--dry-run",
+            "description": "Show what would happen without making changes.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "balance",
+        "description": "Check unified account balances across configured proxy providers.\n\nExample: proxy balance --json",
+        "options": [
+          {
+            "name": "--provider",
+            "aliases": [
+              "-p"
+            ],
+            "arguments": [
+              {
+                "name": "PROVIDER",
+                "required": true
+              }
+            ],
+            "description": "Provider name(s) or 'all'.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              },
+              {
+                "name": "x-rb-multiple",
+                "value": true
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "sync",
+        "description": "Sync active proxies from vendor APIs into the unified registry without touching manual proxies.\n\nExample: proxy sync --provider proxy6,mobileproxy --json",
+        "options": [
+          {
+            "name": "--provider",
+            "aliases": [
+              "-p"
+            ],
+            "arguments": [
+              {
+                "name": "PROVIDER",
+                "required": true
+              }
+            ],
+            "description": "Provider name(s) or 'all'.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              },
+              {
+                "name": "x-rb-multiple",
+                "value": true
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "add",
+        "description": "Add a self-hosted VPS or manual proxy directly into the registry.\n\nExample: proxy add socks5://user:pass@1.2.3.4:1080 --country NL --tag vps --json",
+        "options": [
+          {
+            "name": "--category",
+            "aliases": [
+              "-c"
+            ],
+            "arguments": [
+              {
+                "name": "CATEGORY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Network category: datacenter|isp|residential|mobile.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "datacenter"
+              }
+            ]
+          },
+          {
+            "name": "--exclusivity",
+            "aliases": [
+              "-e"
+            ],
+            "arguments": [
+              {
+                "name": "EXCLUSIVITY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Access model: dedicated|shared|pool.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "dedicated"
+              }
+            ]
+          },
+          {
+            "name": "--ip-version",
+            "arguments": [
+              {
+                "name": "IP_VERSION",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "IP version: ipv4|ipv6.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "ipv4"
+              }
+            ]
+          },
+          {
+            "name": "--rotation",
+            "arguments": [
+              {
+                "name": "ROTATION",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Rotation mode: static|by_link|by_api|rotating.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--country",
+            "arguments": [
+              {
+                "name": "COUNTRY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "ISO-2 country code (e.g. RU, NL, US).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "name": "--city",
+            "arguments": [
+              {
+                "name": "CITY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "City name.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "name": "--operator",
+            "arguments": [
+              {
+                "name": "OPERATOR",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Mobile carrier / ISP name.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "name": "--label",
+            "arguments": [
+              {
+                "name": "LABEL",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Human-readable label (e.g. hetzner-nl-1).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "name": "--tag",
+            "aliases": [
+              "-t"
+            ],
+            "arguments": [
+              {
+                "name": "TAG",
+                "required": true
+              }
+            ],
+            "description": "Repeatable tag (e.g. --tag vps --tag spider).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              },
+              {
+                "name": "x-rb-multiple",
+                "value": true
+              }
+            ]
+          },
+          {
+            "name": "--change-ip-url",
+            "arguments": [
+              {
+                "name": "CHANGE_IP_URL",
+                "required": true
+              }
+            ],
+            "description": "Repeatable IP rotation URL.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              },
+              {
+                "name": "x-rb-multiple",
+                "value": true
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "name": "url",
+            "required": true,
+            "arity": {
+              "minimum": 1,
+              "maximum": 1
+            },
+            "description": "Proxy URL (socks5://user:pass@host:port or host:port[:user:pass]).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "import",
+        "description": "Bulk-import manual or VPS proxies from a text file.\n\nExample: proxy import proxies.txt --tag vps --json",
+        "options": [
+          {
+            "name": "--category",
+            "aliases": [
+              "-c"
+            ],
+            "arguments": [
+              {
+                "name": "CATEGORY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Network category: datacenter|isp|residential|mobile.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "datacenter"
+              }
+            ]
+          },
+          {
+            "name": "--exclusivity",
+            "aliases": [
+              "-e"
+            ],
+            "arguments": [
+              {
+                "name": "EXCLUSIVITY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Access model: dedicated|shared|pool.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "dedicated"
+              }
+            ]
+          },
+          {
+            "name": "--ip-version",
+            "arguments": [
+              {
+                "name": "IP_VERSION",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "IP version: ipv4|ipv6.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "ipv4"
+              }
+            ]
+          },
+          {
+            "name": "--country",
+            "arguments": [
+              {
+                "name": "COUNTRY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "ISO-2 country code.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": ""
+              }
+            ]
+          },
+          {
+            "name": "--tag",
+            "aliases": [
+              "-t"
+            ],
+            "arguments": [
+              {
+                "name": "TAG",
+                "required": true
+              }
+            ],
+            "description": "Repeatable tag.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              },
+              {
+                "name": "x-rb-multiple",
+                "value": true
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "name": "file",
+            "required": true,
+            "arity": {
+              "minimum": 1,
+              "maximum": 1
+            },
+            "description": "Text file with one proxy URL per line.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "path"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "list",
+        "description": "List proxies in the registry with canonical type and status filters.\n\nExample: proxy list --category mobile --country RU --json",
+        "options": [
+          {
+            "name": "--provider",
+            "aliases": [
+              "-p"
+            ],
+            "arguments": [
+              {
+                "name": "PROVIDER",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by provider (manual, proxy6, mobileproxy).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--category",
+            "aliases": [
+              "-c"
+            ],
+            "arguments": [
+              {
+                "name": "CATEGORY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by category (datacenter|isp|residential|mobile).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--exclusivity",
+            "aliases": [
+              "-e"
+            ],
+            "arguments": [
+              {
+                "name": "EXCLUSIVITY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by exclusivity (dedicated|shared|pool).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--ip-version",
+            "arguments": [
+              {
+                "name": "IP_VERSION",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by IP version (ipv4|ipv6).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--rotation",
+            "arguments": [
+              {
+                "name": "ROTATION",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by rotation (static|by_link|by_api|rotating).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--country",
+            "arguments": [
+              {
+                "name": "COUNTRY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by ISO-2 country code.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--status",
+            "arguments": [
+              {
+                "name": "STATUS",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by status (active|expired|dead|quarantined).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--tag",
+            "aliases": [
+              "-t"
+            ],
+            "arguments": [
+              {
+                "name": "TAG",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by tag.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--show-secrets",
+            "description": "Include raw passwords in output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "check",
+        "description": "Run live connectivity and latency checks and persist telemetry to the registry.\n\nExample: proxy check --tag vps --json",
+        "options": [
+          {
+            "name": "--provider",
+            "aliases": [
+              "-p"
+            ],
+            "arguments": [
+              {
+                "name": "PROVIDER",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by provider.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--category",
+            "aliases": [
+              "-c"
+            ],
+            "arguments": [
+              {
+                "name": "CATEGORY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by category.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--country",
+            "arguments": [
+              {
+                "name": "COUNTRY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by country.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--tag",
+            "aliases": [
+              "-t"
+            ],
+            "arguments": [
+              {
+                "name": "TAG",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by tag.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--timeout",
+            "arguments": [
+              {
+                "name": "TIMEOUT",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Per-proxy timeout in seconds.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "float range"
+              },
+              {
+                "name": "x-rb-default",
+                "value": 10.0
+              }
+            ]
+          },
+          {
+            "name": "--concurrency",
+            "arguments": [
+              {
+                "name": "CONCURRENCY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Concurrent health checks.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "int range"
+              },
+              {
+                "name": "x-rb-default",
+                "value": 16
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "name": "proxy_id",
+            "required": false,
+            "arity": {
+              "minimum": 0
+            },
+            "description": "Specific proxy ID(s) to check; all matching if omitted.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              },
+              {
+                "name": "x-rb-multiple",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "pick",
+        "description": "Pick the next healthy proxy URL matching filters using rotation strategy.\n\nExample: proxy pick --category mobile --country RU --json",
+        "options": [
+          {
+            "name": "--provider",
+            "aliases": [
+              "-p"
+            ],
+            "arguments": [
+              {
+                "name": "PROVIDER",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by provider.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--category",
+            "aliases": [
+              "-c"
+            ],
+            "arguments": [
+              {
+                "name": "CATEGORY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by category.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--exclusivity",
+            "aliases": [
+              "-e"
+            ],
+            "arguments": [
+              {
+                "name": "EXCLUSIVITY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by exclusivity.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--ip-version",
+            "arguments": [
+              {
+                "name": "IP_VERSION",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by IP version.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--rotation",
+            "arguments": [
+              {
+                "name": "ROTATION",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by rotation mode.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--country",
+            "arguments": [
+              {
+                "name": "COUNTRY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by country.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--tag",
+            "aliases": [
+              "-t"
+            ],
+            "arguments": [
+              {
+                "name": "TAG",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Filter by tag.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--protocol",
+            "arguments": [
+              {
+                "name": "PROTOCOL",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Preferred protocol (socks5 or http).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--strategy",
+            "arguments": [
+              {
+                "name": "STRATEGY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Selection strategy: least-used|round-robin|random.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "least-used"
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "rotate",
+        "description": "Trigger IP rotation via `change_ip_urls` or the provider's API.\n\nExample: proxy rotate mobileproxy:12345 --json",
+        "options": [
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "name": "proxy_id",
+            "required": true,
+            "arity": {
+              "minimum": 1,
+              "maximum": 1
+            },
+            "description": "Proxy ID to rotate IP on.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "switch",
+        "description": "Switch live equipment, modem, GEO, or operator on a provider slot (e.g. MobileProxy change_equipment).\n\nExample: proxy switch mobileproxy:12345 --operator Beeline --blacklist-current --json",
+        "options": [
+          {
+            "name": "--country",
+            "arguments": [
+              {
+                "name": "COUNTRY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Target country ID or ISO code.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--city",
+            "arguments": [
+              {
+                "name": "CITY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Target city ID or name.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--operator",
+            "arguments": [
+              {
+                "name": "OPERATOR",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Target mobile operator.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--geo-id",
+            "arguments": [
+              {
+                "name": "GEO_ID",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Provider GEO ID.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--equipment-id",
+            "arguments": [
+              {
+                "name": "EQUIPMENT_ID",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Specific equipment/modem ID.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--blacklist-current",
+            "description": "Blacklist current modem before switching.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "name": "proxy_id",
+            "required": true,
+            "arity": {
+              "minimum": 1,
+              "maximum": 1
+            },
+            "description": "Proxy ID whose equipment/GEO/operator should be switched.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "fail",
+        "description": "Mark a proxy as failed and place it into temporary quarantine.\n\nExample: proxy fail proxy6:101 --cooldown 600 --reason \"HTTP 429\" --json",
+        "options": [
+          {
+            "name": "--cooldown",
+            "arguments": [
+              {
+                "name": "COOLDOWN",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Quarantine duration in seconds.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "float range"
+              },
+              {
+                "name": "x-rb-default",
+                "value": 300.0
+              }
+            ]
+          },
+          {
+            "name": "--reason",
+            "arguments": [
+              {
+                "name": "REASON",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Failure reason.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "reported failure"
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "name": "proxy_id",
+            "required": true,
+            "arity": {
+              "minimum": 1,
+              "maximum": 1
+            },
+            "description": "Proxy ID to quarantine.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "remove",
+        "description": "Remove a proxy record from the registry.\n\nExample: proxy remove manual:abc123 --json",
+        "options": [
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ],
+        "arguments": [
+          {
+            "name": "proxy_id",
+            "required": true,
+            "arity": {
+              "minimum": 1,
+              "maximum": 1
+            },
+            "description": "Proxy ID to remove from the local registry.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "buy",
+        "description": "Purchase proxies from a vendor (use `--dry-run` to fetch a price quote without spending).\n\nExample: proxy buy -p proxy6 --country ru --period 30 --count 2 --dry-run --json",
+        "options": [
+          {
+            "name": "--provider",
+            "aliases": [
+              "-p"
+            ],
+            "required": true,
+            "arguments": [
+              {
+                "name": "PROVIDER",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Vendor provider (proxy6, mobileproxy).",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": null
+              }
+            ]
+          },
+          {
+            "name": "--category",
+            "aliases": [
+              "-c"
+            ],
+            "arguments": [
+              {
+                "name": "CATEGORY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Category: datacenter|isp|residential|mobile.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "datacenter"
+              }
+            ]
+          },
+          {
+            "name": "--exclusivity",
+            "aliases": [
+              "-e"
+            ],
+            "arguments": [
+              {
+                "name": "EXCLUSIVITY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Exclusivity: dedicated|shared|pool.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "dedicated"
+              }
+            ]
+          },
+          {
+            "name": "--ip-version",
+            "arguments": [
+              {
+                "name": "IP_VERSION",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "IP version: ipv4|ipv6.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "ipv4"
+              }
+            ]
+          },
+          {
+            "name": "--country",
+            "arguments": [
+              {
+                "name": "COUNTRY",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Country code or provider country ID.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "ru"
+              }
+            ]
+          },
+          {
+            "name": "--period",
+            "arguments": [
+              {
+                "name": "PERIOD",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Rental period in days.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "int range"
+              },
+              {
+                "name": "x-rb-default",
+                "value": 30
+              }
+            ]
+          },
+          {
+            "name": "--count",
+            "arguments": [
+              {
+                "name": "COUNT",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Number of proxies to buy.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "int range"
+              },
+              {
+                "name": "x-rb-default",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "name": "--protocol",
+            "arguments": [
+              {
+                "name": "PROTOCOL",
+                "required": true,
+                "arity": {
+                  "maximum": 1
+                }
+              }
+            ],
+            "description": "Protocol: socks5|http.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "str"
+              },
+              {
+                "name": "x-rb-default",
+                "value": "socks5"
+              }
+            ]
+          },
+          {
+            "name": "--dry-run",
+            "description": "Show what would happen without making changes.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "describe",
+        "description": "Print this CLI's machine-readable contract: an OpenCLI document (opencli.org).\n\nCommands, options, arguments, exit codes, plus `x-rb-*` metadata: env vars,\ntables, v1 views, data files, external programs. With --json it is the bare\ndocument on one line (no {\"ok\": ...} envelope); without, the same indented.\n\nExample: proxy describe --json",
+        "options": [
+          {
+            "name": "--json",
+            "description": "Emit machine-readable JSON output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--quiet",
+            "description": "Suppress non-essential output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          },
+          {
+            "name": "--verbose",
+            "description": "Emit extra diagnostic output.",
+            "metadata": [
+              {
+                "name": "x-rb-type",
+                "value": "boolean"
+              },
+              {
+                "name": "x-rb-default",
+                "value": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "auth",
+        "description": "Credentials: report their health (and store them, if this CLI has any).",
+        "commands": [
+          {
+            "name": "status",
+            "description": "Report every provider's credential: where it comes from and whether it works. Never prints values.\n\nWithout --check only presence is reported (status `unchecked` or `missing`).\nExits 0 when every required provider is ok/unchecked (an optional one may be\nmissing), 3 when any required provider has a problem or any credential is\ninvalid/expired, 2 on a usage error. A per-target provider (one credential per\nsite/host/account) gets one entry per stored target, named `<kind>:<target>`. The --json shape is a cross-tool contract:\n`tool`, `version`, `checked_at`, `credentials[]` with `provider`, `required`,\n`fields`, `source`, `source_ref`, `status`, `expires_at`, `quota`, `message`.\n\nExample: proxy auth status --check --json",
+            "options": [
+              {
+                "name": "--check",
+                "description": "Also make one cheap read-only call per provider (10 s timeout) to prove each works.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "name": "--provider",
+                "arguments": [
+                  {
+                    "name": "PROVIDER",
+                    "required": true,
+                    "arity": {
+                      "maximum": 1
+                    }
+                  }
+                ],
+                "description": "Report only this provider, or one target as <kind>:<target> (default: all).",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "str"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": null
+                  }
+                ]
+              },
+              {
+                "name": "--json",
+                "description": "Emit machine-readable JSON output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "name": "--quiet",
+                "description": "Suppress non-essential output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "login",
+            "description": "Store a credential for a provider.\n\nExample: proxy auth login --provider default",
+            "options": [
+              {
+                "name": "--provider",
+                "arguments": [
+                  {
+                    "name": "PROVIDER",
+                    "required": true,
+                    "arity": {
+                      "maximum": 1
+                    }
+                  }
+                ],
+                "description": "Provider/profile name.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "str"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": "default"
+                  }
+                ]
+              },
+              {
+                "name": "--non-interactive",
+                "description": "Never prompt; fail instead.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "name": "--json",
+                "description": "Emit machine-readable JSON output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "name": "--quiet",
+                "description": "Suppress non-essential output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "logout",
+            "description": "Remove a stored credential.\n\nExample: proxy auth logout --provider default",
+            "options": [
+              {
+                "name": "--provider",
+                "arguments": [
+                  {
+                    "name": "PROVIDER",
+                    "required": true,
+                    "arity": {
+                      "maximum": 1
+                    }
+                  }
+                ],
+                "description": "Provider/profile name.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "str"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": "default"
+                  }
+                ]
+              },
+              {
+                "name": "--json",
+                "description": "Emit machine-readable JSON output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "name": "--quiet",
+                "description": "Suppress non-essential output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "skill",
+        "description": "Install this CLI's agent skill for AI tools.",
+        "commands": [
+          {
+            "name": "install",
+            "description": "Copy this CLI's bundled skills into an AI tool's skill directory.\n\nThe conventions skill and every extra skill the package ships, each into its own directory.\n\nExample: proxy skill install --tool claude-code",
+            "options": [
+              {
+                "name": "--tool",
+                "arguments": [
+                  {
+                    "name": "TOOL",
+                    "required": true,
+                    "arity": {
+                      "maximum": 1
+                    }
+                  }
+                ],
+                "description": "Target AI tool: one of claude-code, agents.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "str"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": "claude-code"
+                  }
+                ]
+              },
+              {
+                "name": "--project",
+                "description": "Install into the current project instead of the user-level directory.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "name": "--skill",
+                "arguments": [
+                  {
+                    "name": "SKILL",
+                    "required": true,
+                    "arity": {
+                      "maximum": 1
+                    }
+                  }
+                ],
+                "description": "Install only this bundled skill (see `skill list`); by default all.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "str"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": null
+                  }
+                ]
+              },
+              {
+                "name": "--json",
+                "description": "Emit machine-readable JSON output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "name": "--quiet",
+                "description": "Suppress non-essential output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "list",
+            "description": "List the agent skills this CLI bundles: name and description.\n\nExample: proxy skill list",
+            "options": [
+              {
+                "name": "--json",
+                "description": "Emit machine-readable JSON output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              },
+              {
+                "name": "--quiet",
+                "description": "Suppress non-essential output.",
+                "metadata": [
+                  {
+                    "name": "x-rb-type",
+                    "value": "boolean"
+                  },
+                  {
+                    "name": "x-rb-default",
+                    "value": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "exitCodes": [
+      {
+        "code": 0,
+        "description": "Success"
+      },
+      {
+        "code": 1,
+        "description": "General error (incl. UNEXPECTED and ABORTED)"
+      },
+      {
+        "code": 2,
+        "description": "Invalid arguments"
+      },
+      {
+        "code": 3,
+        "description": "Authentication error"
+      },
+      {
+        "code": 4,
+        "description": "Project not initialized"
+      },
+      {
+        "code": 5,
+        "description": "Provider error (external service: network, timeout, 5xx, 429, bad body)"
+      },
+      {
+        "code": 6,
+        "description": "CLI too old for this project or database"
+      }
+    ],
+    "metadata": [
+      {
+        "name": "x-rb-tool",
+        "value": {
+          "tool": "proxy",
+          "dist": "rb-proxy",
+          "package": "rb_proxy"
+        }
+      },
+      {
+        "name": "x-rb-template-version",
+        "value": "<template-version>"
+      },
+      {
+        "name": "x-rb-env",
+        "value": [
+          {
+            "name": "PROXY_MOBILEPROXY_API_KEY",
+            "purpose": "credential",
+            "provider": "mobileproxy",
+            "field": "api_key",
+            "required": false,
+            "fallbacks": [
+              "MOBILEPROXY_API_KEY"
+            ]
+          },
+          {
+            "name": "PROXY_PROXY6_API_KEY",
+            "purpose": "credential",
+            "provider": "proxy6",
+            "field": "api_key",
+            "required": false,
+            "fallbacks": [
+              "PROXY6_API_KEY"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "x-rb-data",
+        "value": {
+          "user_data_dir": {
+            "appname": "proxy",
+            "files": []
+          }
+        }
+      },
+      {
+        "name": "x-rb-external",
+        "value": []
+      },
+      {
+        "name": "x-rb-skills",
+        "value": [
+          {
+            "name": "proxy",
+            "description": "Conventions for driving the proxy CLI from an agent — install, JSON output, exit codes, credentials, destructive-command gating. Invoke when a task involves this project's operations.",
+            "path": "<skill-path>"
+          }
+        ]
+      }
+    ]
+  }
+}

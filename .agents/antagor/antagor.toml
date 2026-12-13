@@ -1,0 +1,16 @@
+schema = 1
+prefix = "PRO"
+name = "rb-proxy"
+checks = ["python3 scripts/check_command_docstrings.py"]
+heavy = ["gate check"]
+
+[review]
+required_types = ["feature", "bugfix"]  # chore and docs: the short path without review
+
+[publish]
+versioning = "semver"
+changelog = "CHANGELOG.md"
+deploy_command = "sh scripts/deploy.sh"
+# The one gate, run on the machine that builds the package, before the tag (the Standard, CI):
+# the command of the template tag this package was generated or last updated from.
+gate_command = 'uvx --from "git+https://homeserver.tailee01ab.ts.net:3000/bolandeu/cli-generator.git@v1.28.1#subdirectory=gate" gate check'

@@ -1,0 +1,22 @@
+
+ Usage: proxy list [OPTIONS]
+
+ List proxies in the registry with canonical type and status filters.
+
+ Example: proxy list --category mobile --country RU --json
+
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --provider      -p      <str>  Filter by provider (manual, proxy6, mobileproxy).                 │
+│ --category      -c      <str>  Filter by category (datacenter|isp|residential|mobile).           │
+│ --exclusivity   -e      <str>  Filter by exclusivity (dedicated|shared|pool).                    │
+│ --ip-version            <str>  Filter by IP version (ipv4|ipv6).                                 │
+│ --rotation              <str>  Filter by rotation (static|by_link|by_api|rotating).              │
+│ --country               <str>  Filter by ISO-2 country code.                                     │
+│ --status                <str>  Filter by status (active|expired|dead|quarantined).               │
+│ --tag           -t      <str>  Filter by tag.                                                    │
+│ --show-secrets                 Include raw passwords in output.                                  │
+│ --json                         Emit machine-readable JSON output.                                │
+│ --quiet                        Suppress non-essential output.                                    │
+│ --help                         Show this message and exit.                                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

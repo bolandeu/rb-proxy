@@ -1,0 +1,16 @@
+
+ Usage: proxy rotate [OPTIONS] {proxy_id}
+
+ Trigger IP rotation via `change_ip_urls` or the provider's API.
+
+ Example: proxy rotate mobileproxy:12345 --json
+
+╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────╮
+│ *    proxy_id      <str>  Proxy ID to rotate IP on. [required]                                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --json           Emit machine-readable JSON output.                                              │
+│ --quiet          Suppress non-essential output.                                                  │
+│ --help           Show this message and exit.                                                     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

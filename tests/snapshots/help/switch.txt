@@ -1,0 +1,23 @@
+
+ Usage: proxy switch [OPTIONS] {proxy_id}
+
+ Switch live equipment, modem, GEO, or operator on a provider slot (e.g. MobileProxy
+ change_equipment).
+
+ Example: proxy switch mobileproxy:12345 --operator Beeline --blacklist-current --json
+
+╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────╮
+│ *    proxy_id      <str>  Proxy ID whose equipment/GEO/operator should be switched. [required]   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --country                  <str>  Target country ID or ISO code.                                 │
+│ --city                     <str>  Target city ID or name.                                        │
+│ --operator                 <str>  Target mobile operator.                                        │
+│ --geo-id                   <str>  Provider GEO ID.                                               │
+│ --equipment-id             <str>  Specific equipment/modem ID.                                   │
+│ --blacklist-current               Blacklist current modem before switching.                      │
+│ --json                            Emit machine-readable JSON output.                             │
+│ --quiet                           Suppress non-essential output.                                 │
+│ --help                            Show this message and exit.                                    │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+

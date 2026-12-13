@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+*.egg-info/
+.python-version
+.coverage
+htmlcov/
+# mutmut's working copy and results (uv run --group mutation mutmut run)
+mutants/
+# Local env files hold keys: keys never go into the repo (the gate's secret scan)
+.env
+.env.*
+# The root lines Antagor adds
+.DS_Store
+Thumbs.db

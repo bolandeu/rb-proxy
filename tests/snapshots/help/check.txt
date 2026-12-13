@@ -1,0 +1,22 @@
+
+ Usage: proxy check [OPTIONS] [proxy_id]...
+
+ Run live connectivity and latency checks and persist telemetry to the registry.
+
+ Example: proxy check --tag vps --json
+
+╭─ Arguments ──────────────────────────────────────────────────────────────────────────────────────╮
+│   proxy_id      <str>  Specific proxy ID(s) to check; all matching if omitted.                   │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Options ────────────────────────────────────────────────────────────────────────────────────────╮
+│ --provider     -p      <str>                   Filter by provider.                               │
+│ --category     -c      <str>                   Filter by category.                               │
+│ --country              <str>                   Filter by country.                                │
+│ --tag          -t      <str>                   Filter by tag.                                    │
+│ --timeout              <float range> [x>=1.0]  Per-proxy timeout in seconds. [default: 10.0]     │
+│ --concurrency          <int range> [1<=x<=64]  Concurrent health checks. [default: 16]           │
+│ --json                                         Emit machine-readable JSON output.                │
+│ --quiet                                        Suppress non-essential output.                    │
+│ --help                                         Show this message and exit.                       │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────╯
+
