@@ -15,7 +15,7 @@ from rb_proxy.core import services
 from rb_proxy.core.errors import AuthRequired, InvalidArguments, ProviderError
 from rb_proxy.core.models import CheckResult, ProxyItem, parse_proxy_url
 from rb_proxy.core.registry import ProxyRegistry
-from rb_proxy.providers import MobileProxyProvider, Proxy6Provider, get_provider
+from rb_proxy.providers import MobileProxyProvider, Proxy6Provider, ShadowProxyProvider, get_provider
 from rb_proxy.providers.checker import check_many, check_proxy, trigger_change_ip_urls
 
 from .test_cli import invoke, invoke_json
@@ -574,3 +574,111 @@ def test_services_sync_check_mutate_buy_and_cli(monkeypatch: pytest.MonkeyPatch,
     monkeypatch.setattr(services, "check_many", lambda items, **_kw: [CheckResult(proxy_id=i.id, ok=True, latency_ms=42) for i in items])
     code, chk_out = invoke_json("check", "mobileproxy:77")
     assert code == 0 and chk_out["ok_count"] == 1
+
+
+# --- ShadowProxy provider ----------------------------------------------------
+
+
+def test_shadowproxy_provider_full_lifecycle() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.headers.get("api-key") == "sp_key"
+        path = request.url.path
+        if path.endswith("/balance"):
+            return httpx.Response(
+                200,
+                json={"status": "ok", "code": "200", "message": {"balance": "100.50", "referralBalance": "25.00"}},
+            )
+        if path.endswith("/countries"):
+            return httpx.Response(
+                200,
+                json={"status": "ok", "message": [{"code": "US", "operators": ["AT&T"]}, {"code": "DE"}]},
+            )
+        if path.endswith("/tariffs"):
+            return httpx.Response(
+                200,
+                json={"status": "ok", "message": [{"type": "RESIDENT", "pricePerGb": 3.5}, {"type": "ISP_USA", "price": 5.0}]},
+            )
+        if path.endswith("/packages") and request.method == "GET":
+            return httpx.Response(
+                200,
+                json={
+                    "status": "ok",
+                    "message": [
+                        {
+                            "id": "pkg-1",
+                            "type": "RESIDENT",
+                            "proxies": [
+                                {
+                                    "id": "px-1",
+                                    "host": "res.shadowproxy.io",
+                                    "httpPort": 8080,
+                                    "socksPort": 1080,
+                                    "login": "u1",
+                                    "password": "p1",
+                                    "location": "US",
+                                    "rotation": "BY_REQUEST",
+                                }
+                            ],
+                        }
+                    ],
+                },
+            )
+        if path.endswith("/packages") and request.method == "POST":
+            return httpx.Response(200, json={"status": "ok", "message": {"id": "pkg-new"}})
+        if path.endswith("/packages/pkg-new/proxies") and request.method == "POST":
+            return httpx.Response(
+                200,
+                json={
+                    "status": "ok",
+                    "message": [
+                        {
+                            "id": "px-new",
+                            "host": "res.shadowproxy.io",
+                            "port": 1080,
+                            "protocol": "socks5",
+                            "login": "u2",
+                            "password": "p2",
+                            "location": "US",
+                            "rotation": "BY_TIME",
+                        }
+                    ],
+                },
+            )
+        if path.endswith("/purchase-traffic"):
+            return httpx.Response(200, json={"status": "ok", "message": {"purchasedGb": 5}})
+        if path.endswith("/traffic"):
+            return httpx.Response(200, json={"status": "ok", "message": {"usedGb": 1.2}})
+        return httpx.Response(404)
+
+    sp = ShadowProxyProvider(api_key="sp_key", transport=httpx.MockTransport(handler))
+    assert sp.health_check().status == "ok"
+
+    bal = sp.balance()
+    assert bal.amount == 100.5 and bal.currency == "USD" and bal.raw["referral_balance"] == 25.0
+
+    items = sp.list_proxies()
+    assert len(items) == 1
+    assert items[0].category == "residential" and items[0].exclusivity == "pool" and items[0].rotation == "rotating"
+    assert items[0].port_http == 8080 and items[0].port_socks5 == 1080
+
+    locs = sp.list_locations(country="US")
+    assert len(locs) == 1 and locs[0].operator == "AT&T"
+
+    quote = sp.quote(category="residential", country="US", count=2)
+    assert quote.total_price == 7.0 and quote.currency == "USD"
+
+    bought = sp.buy(category="residential", country="US", count=1, rotation="BY_TIME", rotation_interval=30)
+    assert len(bought) == 1 and bought[0].external_id == "px-new" and bought[0].port_socks5 == 1080
+
+    assert sp.purchase_traffic("IPV6_GB", 5)["purchasedGb"] == 5
+    assert sp.get_traffic(package_id="pkg-1", week=1)["usedGb"] == 1.2
+
+    # Error handling
+    err_sp = ShadowProxyProvider(
+        api_key="sp_key",
+        transport=httpx.MockTransport(
+            lambda _r: httpx.Response(200, json={"status": "error", "code": "INSUFFICIENT_BALANCE", "message": "low"})
+        ),
+    )
+    with pytest.raises(ProviderError):
+        err_sp.balance()

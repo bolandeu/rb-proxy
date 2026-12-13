@@ -33,7 +33,7 @@ from .core.services import (
     sync_providers,
     update_proxy,
 )
-from .providers import MobileProxyProvider, Proxy6Provider, ProxyProvider, get_provider
+from .providers import MobileProxyProvider, Proxy6Provider, ProxyProvider, ShadowProxyProvider, get_provider
 from .providers.checker import DEFAULT_CHECK_URL, check_many, check_proxy, trigger_change_ip_urls
 
 __all__ = [
@@ -52,6 +52,7 @@ __all__ = [
     "ProxyItem",
     "ProxyProvider",
     "ProxyRegistry",
+    "ShadowProxyProvider",
     "add_manual_proxy",
     "buy_proxies",
     "check_many",

@@ -10,6 +10,7 @@ from .base import Health, Provider, Quota, all_providers
 from .mobileproxy import MobileProxyProvider
 from .proxy6 import Proxy6Provider
 from .proxy_base import ProxyProvider
+from .shadowproxy import ShadowProxyProvider
 
 __all__ = [
     "PROVIDER_CLASSES",
@@ -19,6 +20,7 @@ __all__ = [
     "Proxy6Provider",
     "ProxyProvider",
     "Quota",
+    "ShadowProxyProvider",
     "all_providers",
     "get_provider",
 ]
@@ -26,6 +28,7 @@ __all__ = [
 PROVIDER_CLASSES: dict[str, type[ProxyProvider]] = {
     "proxy6": Proxy6Provider,
     "mobileproxy": MobileProxyProvider,
+    "shadowproxy": ShadowProxyProvider,
 }
 
 

@@ -2622,6 +2622,16 @@
             "fallbacks": [
               "PROXY6_API_KEY"
             ]
+          },
+          {
+            "name": "PROXY_SHADOWPROXY_API_KEY",
+            "purpose": "credential",
+            "provider": "shadowproxy",
+            "field": "api_key",
+            "required": false,
+            "fallbacks": [
+              "SHADOWPROXY_API_KEY"
+            ]
           }
         ]
       },

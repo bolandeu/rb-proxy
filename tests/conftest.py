@@ -21,8 +21,10 @@ def _isolate_proxy_env_and_registry(monkeypatch: pytest.MonkeyPatch, tmp_path: P
         "PROXY_DATABASE_URL",
         "PROXY6_API_KEY",
         "MOBILEPROXY_API_KEY",
+        "SHADOWPROXY_API_KEY",
         "PROXY_PROXY6_API_KEY",
         "PROXY_MOBILEPROXY_API_KEY",
+        "PROXY_SHADOWPROXY_API_KEY",
     ):
         monkeypatch.delenv(var, raising=False)
     monkeypatch.setattr("rb_proxy.core.registry.user_data_dir", lambda *_a, **_kw: str(tmp_path / "data"))
