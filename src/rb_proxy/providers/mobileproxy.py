@@ -23,11 +23,11 @@ __all__ = ["MobileProxyProvider"]
 
 
 class MobileProxyProvider(ProxyProvider):
-    """Adapter for MobileProxy.space (`https://mpsapi.com/api.html?command=...`)."""
+    """Adapter for MobileProxy.space (`https://mobileproxy.space/api.html?command=...`)."""
 
     abstract = False
     name: ClassVar[str] = "mobileproxy"
-    base_url: str = "https://mpsapi.com"
+    base_url: str = "https://mobileproxy.space"
     credential_fields: ClassVar[tuple[str, ...]] = ("api_key",)
     legacy_env: ClassVar[dict[str, str]] = {"api_key": "MOBILEPROXY_API_KEY"}
     capabilities: ClassVar[frozenset[str]] = frozenset(
@@ -322,3 +322,19 @@ class MobileProxyProvider(ProxyProvider):
     def reboot(self, item: ProxyItem) -> dict[str, Any]:
         data = self._call("reboot_proxy", {"proxy_id": item.external_id})
         return {"ok": True, "provider": self.name, "external_id": item.external_id, "response": data}
+
+    def get_proxy_ip(self, item: ProxyItem, *, check_spam: bool = False) -> dict[str, Any]:
+        """Fetch current exit IP (and optional IPGuardian spam status) via `proxy_ip`."""
+        params: dict[str, Any] = {"proxy_id": item.external_id}
+        if check_spam:
+            params["check_spam"] = "1"
+        return {"ok": True, "provider": self.name, "external_id": item.external_id, "response": self._call("proxy_ip", params)}
+
+    def get_available_equipment(self, item: ProxyItem) -> dict[str, Any]:
+        """List available modems/operators for switching via `get_geo_operator_list`."""
+        return {
+            "ok": True,
+            "provider": self.name,
+            "external_id": item.external_id,
+            "response": self._call("get_geo_operator_list", {"proxy_id": item.external_id}),
+        }

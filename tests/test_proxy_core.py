@@ -327,7 +327,7 @@ def test_mobileproxy_provider_full_lifecycle() -> None:
             if request.url.params.get("amount_only") == "true":
                 return httpx.Response(200, json={"status": "ok", "amount": 2990, "currency": "RUB"})
             return httpx.Response(200, json={"status": "ok", "proxy_id": ["501"]})
-        if cmd in ("change_equipment", "edit_proxy", "change_proxy_login_password", "reboot_proxy"):
+        if cmd in ("change_equipment", "edit_proxy", "change_proxy_login_password", "reboot_proxy", "proxy_ip", "get_geo_operator_list"):
             return httpx.Response(200, json={"status": "ok", "command": cmd})
         return httpx.Response(404)
 
@@ -367,6 +367,9 @@ def test_mobileproxy_provider_full_lifecycle() -> None:
 
     rb = mp.reboot(slot)
     assert rb["ok"] is True
+
+    assert mp.get_proxy_ip(slot, check_spam=True)["ok"] is True
+    assert mp.get_available_equipment(slot)["ok"] is True
 
 
 # --- checker & change_ip_url -------------------------------------------------
